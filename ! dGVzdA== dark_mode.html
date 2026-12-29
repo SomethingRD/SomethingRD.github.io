@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System-Level Dark Mode with CSS Variables</title>
+    <style>
+        :root {
+            --bg-color: white;
+            --text-color: black;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --text-color: #ffffff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <p>This text will change based on your system's dark mode setting.</p>
+</body>
+</html>

@@ -3,7 +3,7 @@ body {
   background-color: #0c0c0c ;
   background-image: url("wallpaper.svg");
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-size: 100% auto;
   transition: 0.3s; 
   background-position: top center;
@@ -14,22 +14,75 @@ body {
 
 
 /* Font */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Major+Mono+Display&family=Space+Grotesk:wght@300..700&display=swap');
 
 
-.space-grotesk-<uniquifier> {
-  font-family: "Space Grotesk", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
+.major-mono-display-regular {
+  font-family: "Major Mono Display", monospace;
+  font-weight: 400;
   font-style: normal;
 }
 
-  }
+.cormorant-medium {
+  font-family: "Cormorant", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cormorant-semibold {
+  font-family: "Cormorant", serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.cormorant-bold {
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.cormorant-medium-italic {
+  font-family: "Cormorant", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.cormorant-semibold-italic {
+  font-family: "Cormorant", serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.cormorant-bold-italic {
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-style: italic;
+}
+* {
+   transition: 0.3s;
+}
+button:focus {
+  outline: 2px solid white;
+}
+.space-grotesk {
+  font-family: "Space Grotesk", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+  
       @font-face { font-family: "Space Grotesk"; src: url('SpaceGrotesk-Regular.ttf'); } 
       h1 {
-         font-family: "Space Grotesk";
+         font-family: "Cormorant";
+         font-weight: 500;
+         font-style: italic;
          color:#ffffffc0;
       }
       p {
+        font-family: "Space Grotesk";
+        color:#ffffffc0;
+      }
+      li {
         font-family: "Space Grotesk";
         color:#ffffffc0;
       }
@@ -38,15 +91,14 @@ body {
         color:#ffffffc0;
       }
       h2 {
-        font-family: "Space Grotesk";
+        font-family: "Cormorant";
+        font-weight: 400;
+        font-style: italic;
         color:#ffffffc0;
       }
-      font {
-         font-family: "Space Grotesk";
-         color:#ffffffc0;
-      }
       footer {
-         font-family: "Space Grotesk";
+         font-family: "Cormorant";
+         font-weight: 500;
          color:#ffffffc0;
       }
       small {
@@ -60,37 +112,46 @@ body {
 
 .container {
   margin-top: -80px;
-  height: 100vh;
-  padding: 15px;
+  min-height: 100vh;
+  padding: 20px;
   background-color: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(5px);
+  /* the 5px page blur now lives on body::before (see LIQUID GLASS section) */
   box-sizing: border-box;
-  overflow: auto;
-  transition-timing-function: ease-out;
-  transition: 0.3s;
+  transition: all 0.3s ease-out, background-color 1s ease-out;
   z-index: -1;
   scrollbar-width: none;
 
 }
 .topbar {
   display: flex;
-  overflow: hidden;
+  overflow: visible;
   height: 80px;
   padding: 15px;
-  background-color: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(5px);
   box-sizing: border-box;
   z-index: 1;
   transition-timing-function: ease-out;
   transition: 0.3s;
   position: sticky;
+  top: 0;               
   border-radius: 0px 0px 20px 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: var(--glass, blur(5px));
+  backdrop-filter: var(--glass, blur(5px));
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
 }
 .menubtn {
   width: 40px;
   height: 40px;
-  border-radius: 5px;
+  border-radius: 10px;
   outline: 1px solid rgba(255, 255, 255, 0.25);
   display: none;
   padding: 5px;
@@ -111,13 +172,11 @@ body {
 }
 
 .menubar {
-  position: absolute;
-  right: 20px;
-  height: 30px;
-  border-radius: 5px;
-  margin-top: -7px;
-  margin-left: -10px;
-  outline: 0px solid rgba(255, 255, 255, 0.25);
+  margin-left: auto;
+  display: flex;
+  align-items: center; 
+  gap: 15px; 
+  outline: 0px;
 }
 
 .menubar a {
@@ -144,7 +203,7 @@ body {
 
 @media only screen and (max-width: 1000px) {
     .menubtn {
-        display: flex;
+      display: block;
     }
     .menubar {
       display: none;
@@ -161,9 +220,29 @@ body {
     .container_content {   
     flex-direction: column;
     }
-
 }
 
+@media only screen and (min-width: 750px) {
+    .side_content {
+    border-radius: 20px;
+    -webkit-backdrop-filter: var(--glass, blur(5px));
+    backdrop-filter: var(--glass, blur(5px));
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.2); 
+    }
+}
+
+@media only screen and (min-width: 1500px) {
+    .container2 {
+      max-width: 75%;
+    }
+}
+.container2 {
+  transition: 0.5s;
+  margin: 0 auto;
+}
 .logo {
   height: 50px;
   margin-left: 5px;
@@ -171,16 +250,18 @@ body {
 
 #overlay1 {
   position: fixed;
-  display: none;
   width: 100%;
   height: 100%;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0,0,0,0.5);
+  background-color: rgba(0,0,0,0);
   z-index: 2;
   cursor: pointer;
+  backdrop-filter: blur(0px);
+  pointer-events: none;
+  transition: 0.3s; 
 }
 
 
@@ -189,7 +270,7 @@ body {
   position: fixed;  
   top: 0;
   left: 0;
-  background-color: #111; 
+  background-color: rgba(0, 0, 0, 0.5); 
   overflow-y: hidden; 
   overflow-x: hidden;
   padding-top: 60px; 
@@ -198,13 +279,13 @@ body {
   z-index: 3;
   height: 100%;
   margin-left: -300px;
-  border-radius: 0px 20px 20px 0px;
+  border-radius: 0px 24px 24px 0px;
 }
 
 .Menu a {
   padding: 8px 8px 8px 32px;
   text-decoration: none;
-  font-size: 25px;
+  font-size: 20px;
   color: #ffffffc0;
   display: block;
   transition-timing-function: ease-out;
@@ -212,14 +293,17 @@ body {
 }
 
 .Menu p {
+  font-family: "Major Mono Display", serif; 
+  font-style: italic;
+  font-weight: 600;
   text-align: Left;
   padding: 8px 8px 8px 32px;
   text-decoration: none;
-  font-size: 20px;
+  font-size: 2rem;
   color: #ffffffc0;
   transition-timing-function: ease-out;
   transition: 0.5s;
-  margin-top: -42.2px;
+  margin-top: -50px;
 }
 
 .Menu a:hover {
@@ -267,6 +351,7 @@ body {
 #main {
   transition-timing-function: ease-out;
   transition: 0.3s; 
+  transform-origin: center 400px; 
 }
 #main-with-menu {
   transition-timing-function: ease-out;
@@ -278,8 +363,8 @@ body {
 
 /* Collapsible thingamajigs */
 .collapsible {
+  transition: 0.3s; 
   border-radius: 30px;
-  backdrop-filter: blur(5px);
   background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.3));
   color:#ffffffc0;
   border: 0px solid rgba(255, 255, 255, 0.25);
@@ -318,7 +403,8 @@ body {
 }
 
 .keyboard {
-  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: var(--glass, blur(5px));
+  backdrop-filter: var(--glass, blur(5px));
   background-color: rgba(0,0,0,0.5);
   border: rgba(255,255,255,0.7) 1px outset;
   padding: 1px 7px;
@@ -332,13 +418,15 @@ body {
   width: 100%;
   height: 15px;
 }
-.button {
+
+.container .button { /* button */ 
+  transition: 0.3s; 
   border-radius: 30px;
-  backdrop-filter: blur(5px);
   background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.3));
   border: 0px solid rgba(255, 255, 255, 0.25);
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
   cursor: pointer;
+  margin: auto;
   padding: 18px;
   width: 100%;
   font-family: "Space Grotesk";
@@ -347,20 +435,380 @@ body {
   color: #ffffffc0;
 }
 
+.button:hover {
+  scale: 1.05;
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.100);
+}
+
+.collapsible:hover {
+  scale: 1.05;
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.100);
+}
+
 .container_content {
   display: flex;
   flex-wrap: wrap;
+  transition: 0.5s;
 }
 
-.side_content{
+.button2 {
+  display: inline-grid;
+  grid-template-columns: 38px 0fr;   /* icon, then the label (collapsed) */
+  align-items: center;
+  height: 40px;
+  padding: 0;
+  overflow: hidden;
+  vertical-align: top;
+  cursor: pointer;
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.3));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  transition: grid-template-columns 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease-out;
+  .icon {
+    height: 38px;
+    width: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .name {
+    min-width: 0;                    /* lets the column shrink to nothing */
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: left;
+    font-family: "Space Grotesk";
+    font-size: 15px;
+    color: #ffffffc0;
+  }
+  .name span {
+    display: block;
+    width: max-content;
+    padding: 0 12px 0 2px;           /* space around the label when open */
+  }
+}
+
+/* opens only while the pointer is on the icon; moving onto the label closes it */
+.button2:has(.icon:hover),
+.button2:focus-visible,
+a:focus-visible .button2 {
+  grid-template-columns: 38px 1fr;
+}
+
+/* touch screens have no hover, so the label is always shown */
+@media (pointer: coarse) {
+  .button2 {
+    grid-template-columns: 38px 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button2 {
+    transition: none;
+  }
+}
+
+.button2_row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;        /* same space between buttons and between rows */
+}
+
+.side_content {
   display: inline;
   flex: 35%;
   align-self: left;
+  transition: 0.5s;
 }
 
-.main_content{
+.main_content {
   display: inline;
   flex: 65%;
   height: 100%;
+  transition: 0.5s;
 }
 
+#overlay2 {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0);
+  z-index: 7;
+  cursor: pointer;
+  backdrop-filter: blur(0px);
+  pointer-events: none;
+  transition: 0.3s; 
+}
+
+.menu_in_menu {
+  position: relative;
+  display: block;
+  z-index: 6;
+  color: #ffffffc0;
+  max-height: 3rem;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Space Grotesk";
+  transition: max-height 0.2s ease-out;
+}
+
+.menu_content {
+  padding: 0px 16px;
+  color: #ffffffc0;
+  max-height: 0;
+  z-index: inherit;
+  background-color: rgba(0, 0, 0, 0.3);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: "Space Grotesk";
+  transition: max-height 0.2s ease-out;
+}
+
+.menu_collapsible {
+  padding: 8px 16px;
+  color: #ffffffc0;
+  z-index: inherit;
+  font-size: 20px;
+  display: block;
+  font-family: "Space Grotesk";
+  width: 100%;
+  transition-timing-function: ease-out;
+  transition: 0.3s;
+}
+
+#overlay3 {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0);
+  z-index: 4;
+  cursor: pointer;
+  backdrop-filter: blur(0px);
+  pointer-events: none;
+  transition: 0.3s; 
+}
+
+.topbar_menus {
+  display: flex;
+  align-items: center;
+}
+
+.menu_in_topbar {
+  position: relative;
+  display: flex;
+  align-items: center; 
+  z-index: 3;
+  color: #ffffffc0;
+  box-sizing: border-box;
+  font-family: "Space Grotesk";
+}
+
+.topbar_menu_content {
+  position: absolute; 
+  top: 100%; 
+  left: 0;
+  min-width: 120px; 
+  max-height: 0;
+  overflow: hidden;
+  padding: 0px 16px;
+  color: #ffffffc0;
+  z-index: 10;
+
+  background-color: rgba(0, 0, 0, 0); 
+  backdrop-filter: none; 
+  
+  box-sizing: border-box;
+  font-family: "Space Grotesk";
+  transition: max-height 0.2s ease-out;
+  border-radius: 10px; 
+  margin-top: 10px; 
+}
+
+.topbar_menu_content a {
+  display: block; 
+  margin: 5px 0;
+}
+}
+
+
+ /* ANIMATIONS */
+.container2 *{
+  opacity: 0;
+  transform: translateY(5px);
+
+  animation: fade-in 500ms ease-out forwards;
+
+  @for $i from 1 through 5 {
+    &:nth-of-type(#{$i}) {
+      animation-delay: calc(sin(45deg) * #{$i}ms * 100);
+    }
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .container2 *{
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ===== LIQUID GLASS ===== */
+
+
+html { --page-blur: 5px; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--page-blur));
+  backdrop-filter: blur(var(--page-blur));
+  transition: backdrop-filter 1s ease-out, -webkit-backdrop-filter 1s ease-out;
+}
+
+html.intro, html.intro-exit { overflow: hidden; }
+html.intro { --page-blur: 0px; }
+html.intro .container { background-color: rgba(0, 0, 0, 0); }
+html.intro .container2, html.intro .topbar { visibility: hidden; }
+html.intro .container2 * { animation-play-state: paused; }
+html.intro .topbar { transform: translateY(-100%); }
+
+
+.topbar { transition: all 0.3s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+html.reveal .container2 * {
+  animation: pop-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--pop-delay, 0ms);
+}
+
+
+#intro-circle {
+  --size: clamp(150px, 22vmin, 260px);
+  display: none;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 100;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  scale: 1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);          /* tint */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: var(--glass, blur(5px));
+  backdrop-filter: var(--glass, blur(5px));
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  outline: none;
+  transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 1s ease-out, box-shadow 1s ease-out;
+}
+html.intro #intro-circle, html.intro-exit #intro-circle { display: grid; }
+#intro-circle:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 6px; }
+#intro-circle.pressed { scale: 1.12; }                 /* held down */
+#intro-circle.expanding {                              /* clicked */
+  scale: var(--s-end, 14);
+  background-color: rgba(255, 255, 255, 0);            /* tint removed */
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  pointer-events: none;
+  transition: scale 1000ms ease-out, background-color 1000ms ease-out, box-shadow 1000ms ease-out;
+}
+
+#intro-circle .intro-logo {
+  width: 70%;
+  height: auto;
+  pointer-events: none;
+  animation: intro-spin 9s linear infinite;
+  transition: opacity 0.35s ease-out;
+}
+#intro-circle.expanding .intro-logo { opacity: 0; }
+
+
+/* Firefox, Safari, other non-Chromium browsers: the intro circle uses the glass from liquidglass.dev
+   (liquid-glass.js puts a refracting copy of the wallpaper inside it and adds .lg-photo-on).
+   If that can't load, liquid-glass.js adds .lg-photo-failed and the plain 5px blur comes back. */
+html.lg-fallback #intro-circle {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.lg-fallback #intro-circle.lg-photo-failed {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+/* the tint has to sit above the glass layer, so it moves from the background to a pseudo-element */
+html.lg-fallback #intro-circle.lg-photo-on { background-color: transparent; }
+html.lg-fallback #intro-circle.lg-photo-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  transition: background-color 1000ms ease-out;
+}
+html.lg-fallback #intro-circle.lg-photo-on.expanding::after { background-color: rgba(255, 255, 255, 0); }
+html.lg-fallback #intro-circle .intro-logo { position: relative; z-index: 1; }
+@keyframes intro-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal .container2 * { animation: none; opacity: 1; transform: none; }
+  #intro-circle .intro-logo { animation: none; }
+}
+
+/* Discord status card: Lanyard's image can't resize itself, so discord_card.js scales it to fit */
+.discord_card {
+  position: relative;
+  max-width: 350px;
+  overflow: hidden;
+  transition: none;
+}
+.discord_card img {
+  position: absolute;   /* so its 410px width can't stretch the column */
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+  transition: none;
+}
+
+/* While the intro circle is shown: wallpaper fills the screen. Clicking the circle adds .entering,
+   which hands the size back to the normal `100% auto`. Other pages never get .intro. */
+html.intro:not(.entering) body { background-size: cover; }
+/* keep the page one screen tall meanwhile, so `cover` means the screen and not the whole page
+   (background-attachment: fixed would do this too, but iPhones don't support it) */
+html.intro:not(.entering) #main-with-menu {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.large_logo { cursor: pointer; }
